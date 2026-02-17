@@ -1,0 +1,254 @@
+:root {
+  --purple-dark: #1b102f;
+  --purple-main: #5e3ea1;
+  --purple-soft: #b9a7e8;
+  --text-light: #f4f1fa;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #1b102f, #3b1d6b);
+  color: var(--text-light);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* ================= CONTAINER ================= */
+
+.container {
+  .container {
+  width: 90%;
+  max-width: 600px;
+  text-align: center;
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+}
+
+}
+
+/* ================= SCREENS ================= */
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;               /* flex centering */
+  justify-content: center;     /* horizontal center */
+  align-items: center;         /* vertical center */
+  flex-direction: column;      /* stack children vertically */
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+  text-align: center;          /* text center inside each screen */
+}
+
+.screen.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+
+
+/* ================= BUTTONS ================= */
+
+button {
+  margin-top: 30px;
+  padding: 12px 28px;
+  background: transparent;
+  border: 1px solid var(--purple-soft);
+  color: var(--text-light);
+  font-size: 0.95rem;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background: var(--purple-main);
+  border-color: var(--purple-main);
+}
+
+/* ================= INTRO ================= */
+
+.intro-text {
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+}
+
+.delay {
+  opacity: 0;
+  animation: fadeIn 1s ease forwards;
+  animation-delay: 0.6s;
+}
+
+.delay2 {
+  opacity: 0;
+  animation: fadeIn 1s ease forwards;
+  animation-delay: 1.2s;
+}
+
+/* ================= MESSAGES SCREEN ================= */
+
+#messages {
+  position: relative;
+  min-height: 100vh;        /* full screen height */
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;   /* vertical center */
+  align-items: center;       /* horizontal center */
+  padding: 20px 20px;       /* give content space from edges */
+}
+
+.center-text {
+  position: relative;
+  font-size: 2.2rem;       /* bigger main text */
+  font-weight: bold;
+  color: white;
+  z-index: 5;
+  margin-bottom: 40px;     /* space below for Continue button */
+  text-align: center;
+}
+
+#toChoiceBtn {
+  z-index: 5;
+  margin-top: 20px;
+  padding: 12px 36px;
+  font-size: 1rem;
+}
+
+
+.center-text span {
+  font-size: 1.4rem;
+  opacity: 0.8;
+}
+
+.floating-messages-wrapper {
+  position: absolute;
+  inset: 0;          /* full screen */
+  pointer-events: none;
+  z-index: 2;        /* behind center content */
+}
+
+
+.float-msg {
+  position: absolute;
+  padding: 10px 16px;
+  background: #1f1f2e;
+  color: white;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  opacity: 0;
+  transform: translateX(50px);
+  transition: all 1s ease;
+}
+
+
+
+/* Floating message bubbles */
+
+.float-msg {
+  position: absolute;
+  padding: 10px 16px;
+  background: #1f1f2e;
+  color: white;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  opacity: 0;
+  transform: translateX(50px);
+  transition: all 1s ease;
+}
+
+.center-text, #toChoiceBtn {
+  z-index: 5;
+}
+
+
+/* ================= CHOICE ================= */
+
+.choice-text {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  white-space: pre-line;
+}
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.choice-btn {
+  width: 100%;
+}
+
+/* ================= FINAL ================= */
+
+.final-text {
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+
+.final-highlight {
+  font-size: 1.6rem;
+  color: var(--purple-soft);
+  margin: 20px 0;
+}
+
+.space {
+  margin-top: 20px;
+}
+
+.signature {
+  margin-top: 30px;
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+/* ================= EMOJI BACKGROUND ================= */
+
+#emoji-bg {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.floating-emoji {
+  position: absolute;
+  font-size: 22px;
+  opacity: 0.35;
+  animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.35;
+  }
+  to {
+    transform: translateY(-120vh);
+    opacity: 0;
+  }
+}
+
+/* ================= ANIMATIONS ================= */
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
